@@ -3,6 +3,14 @@
   const containerId = "GTM-KH2CH6DF";
   const loaderFlag = "__babulGtmLoaded";
   const banner = document.querySelector("[data-cookie-consent]");
+  const settingsButton = document.querySelector("[data-open-cookie-settings]");
+
+  if (banner && settingsButton) {
+    settingsButton.addEventListener("click", () => {
+      banner.hidden = false;
+      banner.querySelector("[data-cookie-choice='accepted']").focus();
+    });
+  }
 
   const loadTagManager = () => {
     if (window[loaderFlag]) return;
